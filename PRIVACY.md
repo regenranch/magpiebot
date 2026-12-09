@@ -1,6 +1,6 @@
 # Privacy policy
 
-*Last updated: 12/0/2026*
+*Last updated: 12/9/2026*
 
 **Magpie** is hosted on a personal computer. It is not a public bot. This page explains what it stores, why, and for how long, for transparency's sake.
 
