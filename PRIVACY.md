@@ -1,0 +1,52 @@
+# Privacy policy
+
+*Last updated: [DATE]*
+
+**Magpie** runs on one server, **[SERVER NAME]**, and is hosted on a personal computer by **[YOUR NAME OR HANDLE]**. It is not a public bot. This page explains what it stores, why, and for how long.
+
+**The short version:** the bot keeps only what it needs to work. Nothing is sold, shared or used for advertising. Voice messages are transcribed on the host's own computer, not by an outside service. Recent message text is kept for [14] days so moderators can see edited and deleted messages.
+
+## What the bot stores
+
+| What | Why | How long |
+|---|---|---|
+| **Text of recent messages**, plus the author, channel and attachment file names | So the message log can show what a message said before it was edited or deleted. Only collected if a moderator has switched message logging on. | [14] days, then deleted automatically. Removed early if the message is deleted. |
+| **Moderation history**: your user ID and username, the action (warning, timeout, kick, ban), the reason, the moderator and the time. Automatic actions by the bot are included. | So moderators can see someone's history and apply rules fairly. | Until a moderator deletes the case. |
+| **Automod strikes**: your user ID and the time of each strike | To apply "X strikes within Y minutes" rules. | Strikes stop counting after the time window. Old ones are cleared the next time you get a strike, or when a moderator resets them. |
+| **Your birthday** (month and day only, never the year) | To announce it, if you chose to save it. | Until you remove it with `/birthday remove` or leave the server. |
+| **Colour roles and saved colours**: which colour role is yours, and the names and values of colours you saved | So `/color` works and remembers your favourites. | Your colour role is deleted when you leave. Saved colours stay until you remove them with `/color unsave`. |
+| **Tags**: the text, and who created or last edited each one | So members can post saved answers. | Until a moderator deletes the tag. |
+| **Server settings** (channels, roles and options moderators chose) | So the bot's features work. | Until changed. |
+
+## What the bot does not store
+
+- **Voice messages.** When one is transcribed, the audio is downloaded to a temporary file, transcribed on the host's computer, and then deleted immediately. The transcript is posted in the channel like a normal message.
+- **Your messages, apart from the above.** Automod checks every message for slurs and spam as it arrives, but only keeps the [14]-day log copy described above.
+- **Anything from outside Discord**, such as your email or IP address. The bot only sees what Discord gives it.
+
+## Things posted in Discord channels
+
+Some features post messages into channels: logs of edited and deleted messages, joins and leaves, moderation actions, voice transcripts, birthday announcements and tags. Once posted, these are ordinary Discord messages. They stay until a moderator deletes them, and are covered by [Discord's privacy policy](https://discord.com/privacy) rather than by this bot.
+
+## Outside services
+
+- **Discord**: the bot runs on Discord and follows its [Terms](https://discord.com/terms) and [Developer Policy](https://discord.com/developers/docs/policies-and-agreements/developer-policy). The bot's own rules are in its [Terms of Service]([TERMS LINK]).
+- **YouTube and Twitch**: the bot checks these for new videos and streams to post alerts. No information about members is sent to them.
+- No other services receive your data. Transcription runs locally.
+
+## Who can see it
+
+- **Moderators** can see moderation history and the message log.
+- **The host** has access to the bot's database and its error logs. Error logs can include usernames or IDs when something goes wrong.
+
+Nobody else has access. Your data is never sold or shared.
+
+## Your choices
+
+- Remove your birthday with `/birthday remove`, and your saved colours with `/color unsave`.
+- Leaving the server deletes your birthday and colour role automatically.
+- For anything else, such as a copy of what's stored about you or a request to delete it, contact **[CONTACT: e.g. a Discord username]**. Moderation records may be kept where they're needed to keep the server safe, for example a ban record.
+
+## Changes
+
+If this policy changes, the update will be posted in **[#announcements]** and the date at the top will change.
