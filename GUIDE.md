@@ -1,6 +1,8 @@
+![Magpie](assets/banner.png)
+
 # Magpie guide
 
-Magpie does: name colours, saved answers, birthdays, voice-message transcripts, message and member logs, automod, moderation tools, and YouTube and Twitch alerts, all in one bot.
+Magpie keeps a server tidy and a little more fun: name colours, saved answers, birthdays, voice-message transcripts, message and member logs, automod, moderation tools, and YouTube and Twitch alerts, all in one bot.
 
 In Discord, `/help` shows the same information as this guide, and `/about` links back here.
 
@@ -39,7 +41,7 @@ Replies to `/help`, `/tag` lists, colour previews and most settings are only vis
 
 ## Setting Magpie up (for server staff)
 
-**1. Give Magpie its permissions.** When adding Magpie, keep the permissions on the invite. If you change them later, Magpie needs: View Channels, Send Messages, Embed Links, Attach Files, Read Message History, Add Reactions, Manage Messages, Manage Roles, Timeout Members, Kick Members, Ban Members and View Audit Log. Leave out any for features you won't use.
+**1. Give Magpie its permissions.** When adding Magpie, keep the permissions on the invite. If you change them later, Magpie needs: View Channels, Send Messages, Embed Links, Attach Files, Read Message History, Manage Messages, Manage Roles, Timeout Members, Kick Members, Ban Members and View Audit Log. Leave out any for features you won't use.
 
 **2. Move Magpie's role up.** In **Server Settings → Roles**, drag Magpie's role above:
 - the roles of anyone it should be able to time out, kick or ban
@@ -80,7 +82,7 @@ Name colours go just below Magpie's role, so the higher it is, the more its colo
 
 **Staff** (Manage Roles)
 - **Personal mode** (default): each member gets their own colour role, deleted automatically when they leave.
-- **Palette mode**: members pick from colours you set up.
+- **Palette mode**: members pick from colours you set up, which suits big servers because Discord allows only 250 roles.
   1. `/colorconfig mode mode:palette`
   2. `/colorpalette add name:Red color:#e74c3c` (or `existing_role:@Red`)
   3. Members pick with `/color set`.
@@ -167,7 +169,7 @@ The welcome only pings the new member, never a role or @everyone.
 
 Magpie writes out voice messages and audio files as text, so people who can't listen right now can still follow along. On servers set to transcribe only on request, react to the message with 📝.
 
-Audio is transcribed on Magpie's server and deleted straight away. It is never sent to an outside service.
+Audio is transcribed on Magpie's own computer and deleted straight away. It is never sent to an outside service.
 
 ---
 
@@ -249,6 +251,6 @@ To show what a deleted message said, Magpie keeps message text for a limited tim
 
 ## Privacy and help
 
-- What Magpie stores and how to have it removed: see the [Privacy Policy](https://github.com/regenranch/magpiebot/blob/main/PRIVACY.md).
-- Rules for using Magpie: see the [Terms of Service](https://github.com/regenranch/magpiebot/blob/main/TERMS.md).
+- What Magpie stores and how to have it removed: see the [Privacy Policy](PRIVACY.md).
+- Rules for using Magpie: see the [Terms of Service](TERMS.md).
 - In Discord, `/help` lists every command and `/about` links here.

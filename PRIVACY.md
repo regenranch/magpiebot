@@ -10,12 +10,13 @@
 
 | What | Why | How long |
 |---|---|---|
-| **Text of recent messages**, plus the author, channel and attachment file names | So the message log can show what a message said before it was edited or deleted. Only collected if a moderator has switched message logging on. | [14] days, then deleted automatically. Removed early if the message is deleted. |
+| **Text of recent messages**, plus the author, channel and attachment file names | So the message log can show what a message said before it was edited or deleted. Only collected if a moderator has switched message logging on, and never from channels they've excluded. | [14] days, then deleted automatically. Removed early if the message is deleted. |
 | **Moderation history**: your user ID and username, the action (warning, timeout, kick, ban), the reason, the moderator and the time. Automatic actions by the bot are included. | So moderators can see someone's history and apply rules fairly. | Until a moderator deletes the case. |
 | **Automod strikes**: your user ID and the time of each strike | To apply "X strikes within Y minutes" rules. | Strikes stop counting after the time window. Old ones are cleared the next time you get a strike, or when a moderator resets them. |
 | **Your birthday** (month and day only, never the year) | To announce it, if you chose to save it. | Until you remove it with `/birthday remove` or leave the server. |
 | **Colour roles and saved colours**: which colour role is yours, and the names and values of colours you saved | So `/color` works and remembers your favourites. | Your colour role is deleted when you leave. Saved colours stay until you remove them with `/color unsave`. |
 | **Tags**: the text, and who created or last edited each one | So members can post saved answers. | Until a moderator deletes the tag. |
+| **Welcome records**: your user ID and which role you were welcomed for | So you're only welcomed once, even if a role is taken away and given back. | Until you leave the server, or a moderator removes that welcome message. |
 | **Server settings** (channels, roles and options moderators chose) | So the bot's features work. | Until changed. |
 
 ## What the bot does not store
@@ -26,7 +27,7 @@
 
 ## Things posted in Discord channels
 
-Some features post messages into channels: logs of edited and deleted messages, joins and leaves, moderation actions, voice transcripts, birthday announcements and tags. Once posted, these are ordinary Discord messages. They stay until a moderator deletes them, and are covered by [Discord's privacy policy](https://discord.com/privacy) rather than by this bot.
+Some features post messages into channels: logs of edited and deleted messages, joins and leaves, moderation actions, voice transcripts, birthday announcements, welcome messages and tags. Once posted, these are ordinary Discord messages. They stay until a moderator deletes them, and are covered by [Discord's privacy policy](https://discord.com/privacy) rather than by this bot.
 
 ## Outside services
 
@@ -44,5 +45,5 @@ Nobody else has access. Your data is never sold or shared.
 ## Your choices
 
 - Remove your birthday with `/birthday remove`, and your saved colours with `/color unsave`.
-- Leaving the server deletes your birthday and colour role automatically.
+- Leaving the server deletes your birthday, colour role and welcome records automatically.
 - For anything else, such as a copy of what's stored about you or a request to delete it, contact **gellmannamnesia** on discord. Moderation records may be kept where they're needed to keep the server safe, for example a ban record.
