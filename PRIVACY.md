@@ -2,7 +2,7 @@
 
 *Last updated: [DATE]*
 
-**Magpie** runs on one server, **[SERVER NAME]**, and is hosted on a personal computer by **[YOUR NAME OR HANDLE]**. It is not a public bot. This page explains what it stores, why, and for how long.
+**Magpie** is hosted on a personal computer. It is not a public bot. This page explains what it stores, why, and for how long, for transparency's sake.
 
 **The short version:** the bot keeps only what it needs to work. Nothing is sold, shared or used for advertising. Voice messages are transcribed on the host's own computer, not by an outside service. Recent message text is kept for [14] days so moderators can see edited and deleted messages.
 
@@ -45,8 +45,4 @@ Nobody else has access. Your data is never sold or shared.
 
 - Remove your birthday with `/birthday remove`, and your saved colours with `/color unsave`.
 - Leaving the server deletes your birthday and colour role automatically.
-- For anything else, such as a copy of what's stored about you or a request to delete it, contact **[CONTACT: e.g. a Discord username]**. Moderation records may be kept where they're needed to keep the server safe, for example a ban record.
-
-## Changes
-
-If this policy changes, the update will be posted in **[#announcements]** and the date at the top will change.
+- For anything else, such as a copy of what's stored about you or a request to delete it, contact **gellmannamnesia** on discord. Moderation records may be kept where they're needed to keep the server safe, for example a ban record.
