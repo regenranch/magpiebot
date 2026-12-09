@@ -14,7 +14,7 @@ The bot is a hobby project, provided free and "as is". It may be offline, change
 
 ## Privacy
 
-What the bot stores and why is explained in the \[Privacy Policy](https://github.com/regenranch/magpiebot/blob/main/PRIVACY.md). 
+What the bot stores and why is explained in the [Privacy Policy](https://github.com/regenranch/magpiebot/blob/main/PRIVACY.md). 
 
 TL;DR: I don't store what I don't need to run the bot, and that stuff gets wiped out too.
 
