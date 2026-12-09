@@ -1,6 +1,6 @@
 # Privacy policy
 
-*Last updated: [DATE]*
+*Last updated: 12/0/2026*
 
 **Magpie** is hosted on a personal computer. It is not a public bot. This page explains what it stores, why, and for how long, for transparency's sake.
 
@@ -30,7 +30,7 @@ Some features post messages into channels: logs of edited and deleted messages, 
 
 ## Outside services
 
-- **Discord**: the bot runs on Discord and follows its [Terms](https://discord.com/terms) and [Developer Policy](https://discord.com/developers/docs/policies-and-agreements/developer-policy). The bot's own rules are in its [Terms of Service]([TERMS LINK]).
+- **Discord**: the bot runs on Discord and follows its [Terms](https://discord.com/terms) and [Developer Policy](https://discord.com/developers/docs/policies-and-agreements/developer-policy). The bot's own rules are in its [Terms of Service](https://github.com/regenranch/magpiebot/blob/main/TERMS.md).
 - **YouTube and Twitch**: the bot checks these for new videos and streams to post alerts. No information about members is sent to them.
 - No other services receive your data. Transcription runs locally.
 
