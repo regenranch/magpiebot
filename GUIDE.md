@@ -17,6 +17,8 @@ In Discord, `/help` shows the same information as this guide, and `/about` links
 - [Moderation](#moderation)
 - [Automod](#automod)
 - [Logs](#logs)
+- [Chat bridges](#chat-bridges)
+- [Archiving quiet channels](#archiving-quiet-channels)
 - [Alerts](#alerts)
 - [Privacy and help](#privacy-and-help)
 
@@ -30,6 +32,7 @@ In Discord, `/help` shows the same information as this guide, and `/about` links
 | Post a saved answer | type `?name` in chat, or `/tag name` |
 | See all saved answers | `/tag` with no name |
 | Answer someone with a tag | reply to their message with `?name`, or right-click it → **Apps** → **Respond with tag** |
+| Pick optional roles, e.g. to see extra channels | `/roles` |
 | Save your birthday | `/birthday set` (month and day only) |
 | See whose birthday is next | `/birthday upcoming` |
 | Get a transcript of a voice message | it happens on its own, or react with 📝 |
@@ -41,7 +44,7 @@ Replies to `/help`, `/tag` lists, colour previews and most settings are only vis
 
 ## Setting Magpie up (for server staff)
 
-**1. Give Magpie its permissions.** When adding Magpie, keep the permissions on the invite. If you change them later, Magpie needs: View Channels, Send Messages, Embed Links, Attach Files, Read Message History, Manage Messages, Manage Roles, Timeout Members, Kick Members, Ban Members and View Audit Log. Leave out any for features you won't use.
+**1. Give Magpie its permissions.** When adding Magpie, keep the permissions on the invite. If you change them later, Magpie needs: View Channels, Send Messages, Embed Links, Attach Files, Read Message History, Manage Messages, Manage Roles, Timeout Members, Kick Members, Ban Members, View Audit Log, Manage Webhooks (for chat bridges and archiving) and Create Public Threads (for archiving). Leave out any for features you won't use.
 
 **2. Move Magpie's role up.** In **Server Settings → Roles**, drag Magpie's role above:
 - the roles of anyone it should be able to time out, kick or ban
@@ -169,6 +172,8 @@ The welcome only pings the new member, never a role or @everyone.
 
 Magpie writes out voice messages and audio files as text, so people who can't listen right now can still follow along. On servers set to transcribe only on request, react to the message with 📝.
 
+Words the server's automod blocks, including the built-in slur list, are shown as `[removed]` in transcripts. Transcription isn't perfect, so this also covers words it mishears. The voice message itself isn't deleted or punished: a moderator can listen and decide.
+
 Audio is transcribed on Magpie's own computer and deleted straight away. It is never sent to an outside service.
 
 ---
@@ -190,11 +195,18 @@ If a moderator warns, times out, kicks or bans you, Magpie DMs you the reason (i
 | `/cases`: someone's history | Timeout Members |
 | `/delcase`: remove a mistaken case | Ban Members |
 
-**Opt-in channel:** a channel members only see after a moderator lets them in.
-1. `/optin setup #channel` (Manage Server). Optionally pick a role that grants access.
-2. `/optin add @member`, `/optin remove @member`, `/optin list`.
+**Opt-in roles:** roles that unlock extra channels or categories, handed out by moderators or picked by members themselves. No roles channel needed.
+1. `/optin setup role:@NSFW` (Manage Server) for each role. Roles with moderator powers are refused.
+   - Add `self_serve:True` and members can pick it themselves with **`/roles`**, a private menu where they tick or untick roles.
+   - Without it, only moderators can give the role. That suits roles like Trusted.
+   - Run `/optin setup` again on the same role to change this.
+   - `/optin require role:@NSFW needs:@Verified` means only members with @Verified see @NSFW in `/roles`. Leave out `needs` to remove the requirement. To limit who can use `/roles` at all, use **Server Settings → Integrations → Magpie**.
+2. On the channels or categories that role unlocks: deny @everyone **View Channel**, and allow the role.
+3. Moderators use `/optin add @member` and `/optin remove @member`, adding `role:` when there's more than one opt-in role. They don't need Manage Roles for this.
 
-Make sure @everyone can't see the channel.
+`/optin list` shows the opt-in roles (marking the self-serve ones) or who has one. `/optin forget` stops a role being an opt-in role; members keep it. Changes, including ones members make with `/roles`, are noted in the mod log.
+
+For NSFW channels, also turn on **Age-Restricted Channel** in the channel's settings, so Discord shows its age warning.
 
 ---
 
@@ -239,12 +251,51 @@ To show what a deleted message said, Magpie keeps message text for a limited tim
 
 ---
 
+## Chat bridges
+
+Link a channel with channels in other servers, so everyone can talk together. Messages show up on the other side under the sender's name and avatar, with a small "from *Server*" line that links back to the original.
+
+**Staff** (Manage Server)
+1. In the first server: `/bridge create channel:#chat`. Magpie gives you a code.
+2. In the other server, an admin runs `/bridge join code:<code> channel:#their-chat`. Both servers have to agree, so nobody can bridge into a server without its admins. Codes last 15 minutes and work once. Run `/bridge create` again to add more servers, up to 10.
+
+- **Edits and deletes** carry over: when someone edits or deletes their message, every copy changes too.
+- **Replies** say who they reply to, with a link to that message on your side.
+- **Pings never cross over**: @everyone, @role and @user mentions from another server don't ping anyone.
+- **Your automod applies to what arrives**: words your server blocks are shown as `[removed]`. A message the sending server's automod catches isn't passed on at all.
+- **Moderation stays per server.** Deleting a copy removes it only from your server. `/bridge block` stops someone's messages reaching your server; paste a user ID for someone who isn't in it. `/bridge unblock` undoes it.
+- `/bridge list` shows your bridged channels and blocked people. `/bridge leave` stops sharing a channel, and the other servers are told.
+
+Images and files are re-uploaded (up to 10 MB per message); bigger files are sent as links.
+
+---
+
+## Archiving quiet channels
+
+Too many dead channels? Fold a quiet one into a busier one. Magpie copies its whole history into a "📦 *channel* archive" thread, so the conversation stays readable without taking up a spot in the channel list.
+
+**Staff** (Manage Channels)
+1. `/archive channel channel:#quiet-chat into:#general`. Magpie counts the messages and shows a preview: how many, from when to when, and how long it'll take.
+2. Press **Start copying**. Magpie posts "📦 Archive of #quiet-chat" in #general, opens a thread on it, and fills it in the background. You'll get a DM when it's done.
+3. Have a look at the thread, then delete #quiet-chat yourself. Magpie never changes or deletes the old channel.
+
+- **What's copied:** each message under its author's name and avatar, with the date it was posted. Images and files are re-uploaded, replies link to the copied message, and nobody gets pinged.
+- **What isn't:** reactions, pins, threads inside the old channel, and links to its old messages. System messages (joins, pins, boosts) are skipped.
+- **Speed:** about 150 messages a minute, so a channel with 3,000 messages takes about 20 minutes. If the bot restarts, it carries on where it stopped.
+- `/archive status` shows how far it's got. `/archive cancel` stops it; what's already copied stays in the thread.
+- One copy runs at a time per server.
+
+Magpie needs **Manage Webhooks** and **Create Public Threads** in the channel the thread goes in.
+
+---
+
 ## Alerts
 
 **Staff** (Manage Server)
 - `/alerts youtube`: post when a channel uploads. Paste a channel link or @handle.
 - `/alerts twitch`: post when someone goes live.
 - Both take an optional role to ping.
+- `/alerts test` posts a YouTube channel's latest video straight away, to check it works. It doesn't ping anyone.
 - `/alerts list`, `/alerts remove`
 
 ---
