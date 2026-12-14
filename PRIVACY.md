@@ -1,6 +1,6 @@
 # Privacy policy
 
-*Last updated: 12/9/2026*
+*Last updated: 12/14/2026*
 
 **Magpie** is hosted on a personal computer. It is not a public bot. This page explains what it stores, why, and for how long, for transparency's sake.
 
@@ -17,6 +17,8 @@
 | **Colour roles and saved colours**: which colour role is yours, and the names and values of colours you saved | So `/color` works and remembers your favourites. | Your colour role is deleted when you leave. Saved colours stay until you remove them with `/color unsave`. |
 | **Tags**: the text, and who created or last edited each one | So members can post saved answers. | Until a moderator deletes the tag. |
 | **Welcome records**: your user ID and which role you were welcomed for | So you're only welcomed once, even if a role is taken away and given back. | Until you leave the server, or a moderator removes that welcome message. |
+| **Chat bridge records**: the IDs of bridged messages and their copies (never the text), and people a server has blocked from its bridge | So edits and deletes reach every copy, and blocks work. | Message IDs: 7 days. Blocks: until a moderator removes them. |
+| **Channel archive records**: while a channel is being copied into an archive thread, which message has been copied so far and the IDs of the copies (never the text) | So a copy can carry on after a restart, and copied replies link to the right message. | Until the copy finishes or is cancelled. |
 | **Server settings** (channels, roles and options moderators chose) | So the bot's features work. | Until changed. |
 
 ## What the bot does not store
@@ -27,7 +29,7 @@
 
 ## Things posted in Discord channels
 
-Some features post messages into channels: logs of edited and deleted messages, joins and leaves, moderation actions, voice transcripts, birthday announcements, welcome messages and tags. Once posted, these are ordinary Discord messages. They stay until a moderator deletes them, and are covered by [Discord's privacy policy](https://discord.com/privacy) rather than by this bot.
+Some features post messages into channels: logs of edited and deleted messages, joins and leaves, moderation actions, voice transcripts, birthday announcements, welcome messages and tags. If a server links a channel with other servers (a chat bridge), messages posted there, with your name and avatar, are also posted in the linked servers, and edits and deletes are copied to them. If moderators archive a channel, its messages are re-posted with your name and avatar in a thread in another channel of the same server; edits or deletes made later in the old channel don't change these copies. Once posted, these are ordinary Discord messages. They stay until a moderator deletes them, and are covered by [Discord's privacy policy](https://discord.com/privacy) rather than by this bot.
 
 ## Outside services
 
